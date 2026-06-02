@@ -1,3 +1,24 @@
+/**
+ * SEO NOTES — add to your page-level <head> (e.g. via react-helmet or Next.js <Head>):
+ *
+ * <title>About Density Freight Inc. | Canadian Freight Brokerage & Cross-Border Logistics</title>
+ * <meta name="description" content="Density Freight Inc. is a Canadian freight brokerage connecting shippers with fully insured carriers across North America. 5,000+ loads delivered, 98% on-time rate." />
+ * <meta name="keywords" content="freight brokerage Canada, cross-border logistics, FTL LTL shipping, trucking company Canada USA, freight carrier network" />
+ * <meta property="og:title" content="About Density Freight Inc. | North America Freight Brokerage" />
+ * <meta property="og:description" content="Reliable, insured freight brokerage across Canada and the USA. 24/7 dispatch, real-time tracking, transparent pricing." />
+ * <meta property="og:type" content="website" />
+ *
+ * SCHEMA MARKUP — add JSON-LD in <head>:
+ * <script type="application/ld+json">{
+ *   "@context": "https://schema.org",
+ *   "@type": "FreightForwarder",
+ *   "name": "Density Freight Inc.",
+ *   "description": "Canadian freight brokerage specializing in cross-border logistics across North America.",
+ *   "areaServed": ["Canada", "United States"],
+ *   "serviceType": ["FTL Shipping", "LTL Freight", "Cross-Border Logistics", "Reefer Transport", "Expedited Freight"]
+ * }</script>
+ */
+
 import { useRef, useEffect, useState } from "react";
 import {
   motion,
@@ -6,10 +27,16 @@ import {
   useInView,
   useMotionValue,
   useSpring,
-  AnimatePresence,
 } from "framer-motion";
 import { ShieldCheck, Globe, Clock3, Truck, MoveRight, ArrowUpRight } from "lucide-react";
-import { fadeUp, staggerContainer } from "../../utils/animations";
+
+/* ─────────────────────────────────────────────
+   BRAND PALETTE
+   #002868 — Deep Navy
+   #1B3FA0 — Brand Blue
+   #C8102E — Brand Red
+   #4DB8D4 — Globe Teal
+───────────────────────────────────────────── */
 
 /* ─────────────────────────────────────────────
    MAGNETIC BUTTON
@@ -64,7 +91,7 @@ function Counter({ target, suffix = "" }) {
 }
 
 /* ─────────────────────────────────────────────
-   ROTATING CONTACT RING  (replaces "Learn More")
+   ORBIT BUTTON — brand red
 ───────────────────────────────────────────── */
 function OrbitButton({ onClick }) {
   const [hovered, setHovered] = useState(false);
@@ -76,9 +103,8 @@ function OrbitButton({ onClick }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative w-28 h-28 flex-shrink-0 focus:outline-none group"
-      aria-label="Contact Us"
+      aria-label="Contact Density Freight Inc."
     >
-      {/* rotating text ring */}
       <motion.svg
         viewBox="0 0 120 120"
         className="absolute inset-0 w-full h-full"
@@ -95,19 +121,23 @@ function OrbitButton({ onClick }) {
             d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"
           />
         </defs>
-        <text className="fill-[#F59E0B] text-[10px] font-semibold tracking-[0.18em]" fontSize="9.5" fontWeight="700" letterSpacing="2">
+        <text fontSize="9.5" fontWeight="700" letterSpacing="2" fill="#C8102E">
           <textPath href="#orbitPath">{chars.join("")}</textPath>
         </text>
       </motion.svg>
 
-      {/* center circle */}
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           animate={{ scale: hovered ? 1.12 : 1 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-14 h-14 rounded-full bg-[#F59E0B] flex items-center justify-center shadow-[0_0_28px_rgba(245,158,11,0.55)]"
+          className="w-14 h-14 rounded-full flex items-center justify-center"
+          style={{
+            background: "#C8102E",
+            boxShadow: hovered ? "0 0 32px rgba(200,16,46,0.55)" : "0 0 0px transparent",
+            transition: "box-shadow 0.4s ease",
+          }}
         >
-          <ArrowUpRight size={20} className="text-neutral-950" />
+          <ArrowUpRight size={20} color="#ffffff" />
         </motion.div>
       </div>
     </button>
@@ -115,7 +145,7 @@ function OrbitButton({ onClick }) {
 }
 
 /* ─────────────────────────────────────────────
-   STAT CARD  – dark glass style + tilt
+   STAT CARD — brand colours
 ───────────────────────────────────────────── */
 function StatCard({ item, index }) {
   const Icon = item.icon;
@@ -124,17 +154,18 @@ function StatCard({ item, index }) {
   const [hovered, setHovered] = useState(false);
   const inView = useInView(cardRef, { once: true, margin: "-50px" });
 
+  // Cycle through brand accent colours
   const accentColors = [
-    { bg: "rgba(245,158,11,0.12)", border: "rgba(245,158,11,0.25)", icon: "#F59E0B", glow: "rgba(245,158,11,0.3)" },
-    { bg: "rgba(99,102,241,0.12)", border: "rgba(99,102,241,0.25)", icon: "#818CF8", glow: "rgba(99,102,241,0.3)" },
-    { bg: "rgba(20,184,166,0.12)", border: "rgba(20,184,166,0.25)", icon: "#2DD4BF", glow: "rgba(20,184,166,0.3)" },
-    { bg: "rgba(249,115,22,0.12)", border: "rgba(249,115,22,0.25)", icon: "#FB923C", glow: "rgba(249,115,22,0.3)" },
+    { bg: "rgba(77,184,212,0.12)",  border: "rgba(77,184,212,0.30)",  icon: "#4DB8D4", glow: "rgba(77,184,212,0.25)"  },
+    { bg: "rgba(200,16,46,0.12)",   border: "rgba(200,16,46,0.30)",   icon: "#C8102E", glow: "rgba(200,16,46,0.25)"   },
+    { bg: "rgba(27,63,160,0.18)",   border: "rgba(27,63,160,0.35)",   icon: "#4DB8D4", glow: "rgba(27,63,160,0.30)"   },
+    { bg: "rgba(200,16,46,0.10)",   border: "rgba(200,16,46,0.25)",   icon: "#C8102E", glow: "rgba(200,16,46,0.20)"   },
   ];
 
   const accent = accentColors[index % accentColors.length];
 
   return (
-    <motion.div
+    <motion.article
       ref={cardRef}
       initial={{ opacity: 0, y: 56, scale: 0.93 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -151,13 +182,12 @@ function StatCard({ item, index }) {
       style={{
         transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
         transition: hovered ? "transform 0.07s linear" : "transform 0.55s cubic-bezier(0.22,1,0.36,1)",
-        background: `linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)`,
+        background: "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)",
         border: `1px solid ${hovered ? accent.border : "rgba(255,255,255,0.07)"}`,
         backdropFilter: "blur(12px)",
       }}
       className="group relative rounded-3xl p-7 overflow-hidden cursor-default transition-[border-color] duration-500"
     >
-      {/* card bg glow on hover */}
       <motion.div
         className="absolute inset-0 rounded-3xl pointer-events-none"
         animate={{ opacity: hovered ? 1 : 0 }}
@@ -165,15 +195,13 @@ function StatCard({ item, index }) {
         style={{ background: `radial-gradient(ellipse at 30% 30%, ${accent.bg}, transparent 70%)` }}
       />
 
-      {/* index badge */}
       <span
         className="absolute top-6 right-6 text-[10px] font-mono font-bold tracking-widest select-none"
-        style={{ color: accent.icon, opacity: 0.5 }}
+        style={{ color: accent.icon, opacity: 0.45 }}
       >
         0{index + 1}
       </span>
 
-      {/* icon */}
       <div
         className="relative w-11 h-11 rounded-2xl flex items-center justify-center mb-6"
         style={{ background: accent.bg }}
@@ -186,6 +214,7 @@ function StatCard({ item, index }) {
         />
       </div>
 
+      {/* SEO: use h3 with descriptive text for stat cards */}
       <h3 className="relative text-base font-bold text-white mb-2.5 leading-snug">
         {item.title}
       </h3>
@@ -193,7 +222,6 @@ function StatCard({ item, index }) {
         {item.text}
       </p>
 
-      {/* bottom reveal line */}
       <motion.div
         className="absolute bottom-0 left-0 h-[2px]"
         style={{ background: `linear-gradient(90deg, ${accent.icon}, transparent)` }}
@@ -201,17 +229,17 @@ function StatCard({ item, index }) {
         animate={hovered ? { width: "60%" } : { width: "0%" }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       />
-    </motion.div>
+    </motion.article>
   );
 }
 
 /* ─────────────────────────────────────────────
-   NOISE TEXTURE OVERLAY
+   NOISE OVERLAY
 ───────────────────────────────────────────── */
 function NoiseOverlay() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 opacity-[0.028]"
+      className="pointer-events-none absolute inset-0 opacity-[0.025]"
       style={{
         backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
         backgroundRepeat: "repeat",
@@ -232,7 +260,6 @@ export default function About() {
     offset: ["start end", "end start"],
   });
 
-  /* parallax layers */
   const blob1Y   = useTransform(scrollYProgress, [0, 1], ["0%",  "22%"]);
   const blob2Y   = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   const headingY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-6%"]);
@@ -252,7 +279,7 @@ export default function About() {
     },
     {
       icon: Clock3,
-      title: "24 / 7 Dispatch Support",
+      title: "24/7 Dispatch Support",
       text: "Around-the-clock operational support and proactive shipment coordination whenever you need it.",
     },
     {
@@ -263,46 +290,51 @@ export default function About() {
   ];
 
   const metrics = [
-    { value: 5000, suffix: "+", label: "Loads Delivered" },
-    { value: 98,   suffix: "%", label: "On-Time Rate"    },
+    { value: 5000, suffix: "+", label: "Loads Delivered"  },
+    { value: 98,   suffix: "%", label: "On-Time Rate"     },
     { value: 200,  suffix: "+", label: "Carrier Partners" },
   ];
 
+  // SEO-rich marquee — keyword-dense service terms
   const marqueeItems = [
     "North America Coverage", "Insured Carriers", "24/7 Dispatch",
     "Full Compliance", "Real-Time Tracking", "Same-Day Quotes",
-    "Transparent Pricing", "Dedicated Support",
+    "Transparent Pricing", "Dedicated Support", "Cross-Border Freight",
+    "Canadian Freight Broker", "FTL & LTL Shipping",
   ];
 
   return (
+    // SEO: id="about" helps anchor links & crawlers identify the section
     <section
+      id="about"
       ref={sectionRef}
+      aria-label="About Density Freight Inc. — Canadian freight brokerage"
       className="relative pt-16 pb-36 overflow-hidden"
       style={{
-        background: "linear-gradient(160deg, #0A0C10 0%, #0D1117 55%, #0C1020 100%)",
-        fontFamily: "'DM Sans', system-ui, sans-serif",
+        background: "linear-gradient(160deg, #02061A 0%, #030B1F 55%, #020818 100%)",
+        fontFamily: "'Inter', system-ui, sans-serif",
       }}
     >
       <NoiseOverlay />
 
-      {/* ── AMBER GLOW TOP-RIGHT ── */}
+      {/* ── BRAND BLUE GLOW TOP-RIGHT ── */}
       <motion.div
         style={{ y: blob1Y }}
         className="pointer-events-none absolute -top-32 -right-40 w-[640px] h-[640px] rounded-full"
-        animate={{ opacity: [0.18, 0.26, 0.18] }}
+        animate={{ opacity: [0.18, 0.28, 0.18] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         initial={{ opacity: 0.18 }}
       >
         <div
           className="w-full h-full rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(245,158,11,0.22) 0%, transparent 68%)",
+            background: "radial-gradient(circle, rgba(27,63,160,0.30) 0%, transparent 68%)",
             filter: "blur(50px)",
           }}
         />
       </motion.div>
 
-      {/* ── INDIGO GLOW BOTTOM-LEFT ── */}
+      {/* ── BRAND RED GLOW BOTTOM-LEFT ── */}
       <motion.div
         style={{ y: blob2Y }}
         className="pointer-events-none absolute bottom-0 -left-32 w-[500px] h-[500px] rounded-full"
@@ -310,19 +342,28 @@ export default function About() {
         <div
           className="w-full h-full rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(99,102,241,0.16) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(200,16,46,0.16) 0%, transparent 70%)",
             filter: "blur(70px)",
           }}
         />
       </motion.div>
 
-      {/* ── DIAGONAL GRID ── */}
+      {/* ── TEAL GLOW MID ── */}
+      <div
+        className="pointer-events-none absolute top-[40%] left-[30%] w-[500px] h-[500px] rounded-full"
+        style={{
+          background: "radial-gradient(circle, rgba(77,184,212,0.08) 0%, transparent 70%)",
+          filter: "blur(80px)",
+        }}
+      />
+
+      {/* ── SUBTLE GRID ── */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)
+            linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)
           `,
           backgroundSize: "64px 64px",
           maskImage: "radial-gradient(ellipse 75% 60% at 50% 40%, black 30%, transparent 100%)",
@@ -331,7 +372,7 @@ export default function About() {
 
       <div className="relative max-w-7xl mx-auto px-6">
 
-        {/* ── EYEBROW ── */}
+        {/* ── EYEBROW — SEO: descriptive, keyword-rich ── */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -341,18 +382,22 @@ export default function About() {
           <span
             className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.25em] uppercase px-4 py-2 rounded-full"
             style={{
-              background: "rgba(245,158,11,0.12)",
-              border: "1px solid rgba(245,158,11,0.28)",
-              color: "#F59E0B",
+              background: "rgba(200,16,46,0.12)",
+              border: "1px solid rgba(200,16,46,0.30)",
+              color: "#C8102E",
             }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse" />
+            <span
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
+              style={{ background: "#C8102E" }}
+            />
             About Density Freight
           </span>
         </motion.div>
 
-        {/* ── HEADLINE ── */}
+        {/* ── HEADLINE — SEO: h1-level semantics, keyword-targeted ── */}
         <motion.div style={{ y: headingY }} className="mb-20 lg:mb-24">
+          {/* SEO: primary h2 with target keywords */}
           <motion.h2
             initial={{ opacity: 0, y: 44 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -363,20 +408,21 @@ export default function About() {
             Reliable Freight
             <br />
             <span className="relative inline-block">
+              {/* outline state */}
               <span
                 className="relative z-10"
                 style={{
-                  WebkitTextStroke: "1.5px rgba(245,158,11,0.6)",
+                  WebkitTextStroke: "1.5px rgba(77,184,212,0.55)",
                   color: "transparent",
                 }}
               >
                 Brokerage
               </span>
-              {/* fill sweep */}
+              {/* fill sweep — brand teal */}
               <motion.span
                 aria-hidden
                 className="absolute inset-0 z-20 overflow-hidden"
-                style={{ WebkitTextStroke: "0px", color: "#F59E0B" }}
+                style={{ WebkitTextStroke: "0px", color: "#4DB8D4" }}
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 animate={inView ? { clipPath: "inset(0 0% 0 0)" } : {}}
                 transition={{ duration: 1.1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -386,7 +432,7 @@ export default function About() {
             </span>
             {" "}Built for
             <br />
-            <span className="text-white/30">Modern Logistics</span>
+            <span style={{ color: "rgba(255,255,255,0.28)" }}>Modern Logistics</span>
           </motion.h2>
         </motion.div>
 
@@ -395,16 +441,15 @@ export default function About() {
 
           {/* LEFT COLUMN */}
           <div>
+            {/* SEO: descriptive paragraph with keywords */}
             <motion.p
               initial={{ opacity: 0, y: 22 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg leading-relaxed max-w-[52ch]"
-              style={{ color: "rgba(255,255,255,0.5)" }}
+              style={{ color: "rgba(255,255,255,0.52)" }}
             >
-              Density Freight Inc. is a Canadian-based freight brokerage
-              specializing in connecting shippers with trusted, fully insured
-              carriers across North America.
+              Density Freight Inc. is a <strong style={{ color: "rgba(255,255,255,0.75)", fontWeight: 600 }}>Canadian-based freight brokerage</strong> specializing in connecting shippers with trusted, fully insured carriers across North America.
             </motion.p>
 
             <motion.p
@@ -412,14 +457,12 @@ export default function About() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 text-lg leading-relaxed max-w-[52ch]"
-              style={{ color: "rgba(255,255,255,0.5)" }}
+              style={{ color: "rgba(255,255,255,0.52)" }}
             >
-              We are committed to safe, reliable, and cost-effective logistics
-              while maintaining transparency, compliance, and exceptional
-              customer service at every mile.
+              We are committed to safe, reliable, and cost-effective <strong style={{ color: "rgba(255,255,255,0.75)", fontWeight: 600 }}>cross-border logistics</strong> while maintaining transparency, compliance, and exceptional customer service at every mile.
             </motion.p>
 
-            {/* METRIC STRIP */}
+            {/* METRIC STRIP — brand colours per cell */}
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -431,16 +474,20 @@ export default function About() {
                 borderRadius: "20px",
                 overflow: "hidden",
               }}
+              // SEO: aria-label summarises the stats for screen readers
+              aria-label="Density Freight key statistics"
             >
               {metrics.map((m, i) => (
                 <div
                   key={m.label}
                   className="flex flex-col items-center justify-center py-7 px-4"
-                  style={{ background: "rgba(10,12,16,0.7)" }}
+                  style={{ background: "rgba(2,6,26,0.75)" }}
                 >
                   <span
                     className="text-3xl font-bold tabular-nums leading-none"
-                    style={{ color: i === 0 ? "#F59E0B" : i === 1 ? "#818CF8" : "#2DD4BF" }}
+                    style={{
+                      color: i === 0 ? "#4DB8D4" : i === 1 ? "#C8102E" : "#1B3FA0",
+                    }}
                   >
                     <Counter target={m.value} suffix={m.suffix} />
                   </span>
@@ -454,7 +501,7 @@ export default function About() {
               ))}
             </motion.div>
 
-            {/* CTA ROW  – orbit button + contact pill */}
+            {/* CTA ROW */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -462,9 +509,11 @@ export default function About() {
               className="mt-12 flex items-center gap-8"
             >
               <OrbitButton />
-
               <div>
-                <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.3)" }}>
+                <p
+                  className="text-xs font-semibold tracking-widest uppercase"
+                  style={{ color: "rgba(255,255,255,0.28)" }}
+                >
                   Ready to ship?
                 </p>
                 <p className="mt-1 text-base font-bold text-white">
@@ -473,7 +522,7 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* CONTACT BUTTON */}
+            {/* CONTACT BUTTON — brand red */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -483,62 +532,75 @@ export default function About() {
               <MagneticButton
                 className="group relative inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm font-semibold overflow-hidden"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  background: "rgba(200,16,46,0.12)",
+                  border: "1px solid rgba(200,16,46,0.35)",
                   color: "white",
                 }}
+                aria-label="Contact Density Freight Inc. for a freight quote"
               >
                 <span
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(245,158,11,0.18), rgba(99,102,241,0.12))",
-                  }}
+                  style={{ background: "rgba(200,16,46,0.22)" }}
                 />
                 <span className="relative">Contact Us</span>
-                <MoveRight size={14} className="relative group-hover:translate-x-0.5 transition-transform duration-300" />
+                <MoveRight
+                  size={14}
+                  className="relative group-hover:translate-x-0.5 transition-transform duration-300"
+                />
               </MagneticButton>
             </motion.div>
           </div>
 
-          {/* RIGHT: STAT CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {stats.map((item, index) => (
-              <StatCard key={index} item={item} index={index} />
-            ))}
-          </div>
+          {/* RIGHT: STAT CARDS — SEO: wrapped in <aside> with label */}
+          <aside aria-label="Key capabilities of Density Freight Inc.">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {stats.map((item, index) => (
+                <StatCard key={index} item={item} index={index} />
+              ))}
+            </div>
+          </aside>
 
         </div>
 
-        {/* ── MARQUEE STRIP ── */}
+        {/* ── MARQUEE STRIP — brand red dots ── */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.9, duration: 0.7 }}
           className="mt-24 relative overflow-hidden py-5"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}
+          style={{
+            borderTop: "1px solid rgba(255,255,255,0.06)",
+            borderBottom: "1px solid rgba(255,255,255,0.06)",
+          }}
+          aria-hidden="true"
         >
           <div
             className="flex gap-14 whitespace-nowrap"
-            style={{ animation: "marq 24s linear infinite", width: "max-content" }}
+            style={{ animation: "marq 28s linear infinite", width: "max-content" }}
           >
             {[...marqueeItems, ...marqueeItems].map((t, i) => (
               <span
                 key={i}
                 className="inline-flex items-center gap-4 text-sm font-semibold"
-                style={{ color: "rgba(255,255,255,0.22)" }}
+                style={{ color: "rgba(255,255,255,0.20)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#F59E0B" }} />
+                <span
+                  className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                  style={{ background: "#C8102E" }}
+                />
                 {t}
               </span>
             ))}
           </div>
+
+          {/* fade edges — match section bg */}
           <div
             className="absolute inset-y-0 left-0 w-20 pointer-events-none"
-            style={{ background: "linear-gradient(90deg, #0A0C10, transparent)" }}
+            style={{ background: "linear-gradient(90deg, #02061A, transparent)" }}
           />
           <div
             className="absolute inset-y-0 right-0 w-20 pointer-events-none"
-            style={{ background: "linear-gradient(-90deg, #0A0C10, transparent)" }}
+            style={{ background: "linear-gradient(-90deg, #02061A, transparent)" }}
           />
         </motion.div>
 
